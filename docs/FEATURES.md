@@ -4,7 +4,7 @@ Notely Voice is a voice note taker that works on your phone first. This page lis
 
 <!-- TODO: add screenshots: note list, note editor, transcription, summary, folders -->
 
-> Items marked **(cloud)** use Notely Voice's hosted service and need an account. Everything else runs on your device.
+> Items marked **(cloud)** need an internet connection and an account. Everything else works on your device.
 
 ## Capture
 
@@ -17,17 +17,17 @@ Notely Voice is a voice note taker that works on your phone first. This page lis
 
 ## Transcribe
 
-- **Private on-device transcription** in 100+ languages. Download a speech model once and transcribe with no audio leaving your phone.
+- **Private on-device transcription** in 100+ languages. Download your language once and transcribe with no audio leaving your phone.
 - **Speaker labels** on private meeting transcriptions.
-- **Choose the model size.** Smaller models are faster, larger ones are more accurate.
-- **Many languages**, including Cantonese with its own dedicated model.
+- **Choose speed or accuracy** to suit the recording.
+- **Many languages**, including Cantonese.
 - **Cloud transcription (cloud).** A faster, more accurate option for long recordings and hard audio.
 
 ## Understand
 
 - **Summaries with key points and action items.** Summarise on your phone with Private AI (English), or in the cloud in 100+ languages **(cloud)**.
 - **Summary templates** for meeting notes, lectures, interviews and more are **coming soon**, with custom templates (paragraph, bullets, checklist or table sections).
-- **Ask AI about your notes.** Connect ChatGPT, Claude or Gemini through MCP.
+- **Ask AI about your notes.** Connect ChatGPT, Claude or Gemini and ask questions about your notes.
 
 ## Write and organise
 
@@ -40,27 +40,26 @@ Notely Voice is a voice note taker that works on your phone first. This page lis
 ## Remember
 
 - **Reminders** on a note, plus daily reminders and a **weekly review** of what you captured.
-- Reminders use the system's gentle scheduling, so they do not need special alarm permissions.
 
 ## Share and keep safe
 
-- **Export** notes as PDF, DOCX or TXT, and export audio to local storage. The PDF layout puts the title, date and summary first, with the transcript below.
+- **Export** notes as PDF, DOCX or TXT, and export audio to local storage. The PDF puts the title, date and summary first, with the transcript below.
 - **Share** notes and audio with other apps.
 - **Sync across devices (cloud).** Notes can sync when you turn it on.
-- **Sign out wipes local data.** Logging out removes your notes, settings and cached audio from the device.
+- **Sign out wipes local data.** Logging out removes your notes, settings and audio from the device.
 
 ## Connect your notes to AI assistants
 
-- **MCP and the Notely Voice plugin.** Connect ChatGPT, Claude and other assistants so they can search and read your notes, transcripts, summaries and folders through an authenticated connection. See [`notely-voice-plugin/`](../notely-voice-plugin/README.md).
+- Connect ChatGPT, Claude and other assistants so they can search and read your notes, transcripts, summaries and folders, with your permission.
 
 ## Wearables
 
 - **Apple Watch** companion app.
-- A **wearable pendant** with a microphone button is part of the product direction on the website.
+- A **wearable pendant** with a microphone button is on the way. See [notelyvoice.ai](https://notelyvoice.ai).
 
 ## Languages
 
-The app interface is available in 30 languages, and transcription supports many more.
+The app is available in 30 languages, and transcription supports many more.
 
 ## Privacy at a glance
 
@@ -69,13 +68,3 @@ The app interface is available in 30 languages, and transcription supports many 
 | Notes, folders, search, editing | Stay on your phone |
 | On-device transcription and summaries | Stay on your phone |
 | Cloud transcription, cloud summaries, chat, sync | Sent to Notely Voice's service when you use them |
-
-<!--
-TODO before publishing. Confirm each of these against the current store build and remove anything not shipped:
-- Sync across devices
-- Reminders, daily reminders and weekly review
-- Folders, snippets and personal dictionary
-- Android widget and Wear OS (in the code, but not on the website)
-- The pendant (on the website, not described in the app code I checked)
-- The exact list of keyboard languages
--->
