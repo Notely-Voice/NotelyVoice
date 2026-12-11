@@ -1,0 +1,45 @@
+title: "[Language] "
+labels: ["language", "translation-quality"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us understand how a language performs. Please do not paste private conversations. A short, made-up sentence is enough.
+  - type: input
+    id: spoken
+    attributes:
+      label: Language spoken
+    validations:
+      required: true
+  - type: input
+    id: read
+    attributes:
+      label: Language read
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Conference
+        - Conversation
+        - Face to face
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How was the result?
+      options:
+        - Good
+        - Mostly good, some mistakes
+        - Often wrong
+        - Unusable
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What went wrong or well?
+      description: Say what was spoken, what appeared, and what you expected. Mention accent, noise or speaking pace if relevant.

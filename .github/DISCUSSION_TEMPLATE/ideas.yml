@@ -1,0 +1,33 @@
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. The more concrete the situation, the easier it is for us to act on it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part is this about?
+      options:
+        - Live Translator: Conference
+        - Live Translator: Conversation
+        - Live Translator: Face to face
+        - Languages
+        - Note taker
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: What are you trying to do?
+      description: Describe the real situation (a service, a class, a trip, a meeting).
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true

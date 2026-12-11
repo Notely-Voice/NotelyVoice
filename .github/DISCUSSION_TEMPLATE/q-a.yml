@@ -1,0 +1,28 @@
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is your question about?
+      options:
+        - Conference
+        - Conversation
+        - Face to face
+        - Languages
+        - Note taker
+        - Building from source
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and app version (optional)
+      placeholder: "iPhone 15, iOS 18.2, app 1.2.3"
