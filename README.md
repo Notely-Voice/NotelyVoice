@@ -1,185 +1,133 @@
-# Notely Voice
+<h1 align="center">Notely Voice</h1>
 
-[![Kotlin](https://img.shields.io/badge/kotlin-2.1.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/compose-1.8.0-blue.svg?logo=jetpackcompose)](https://www.jetbrains.com/lp/compose-multiplatform)
-[![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
+<p align="center">
+  <strong>Speak once. Everyone understands.</strong><br>
+  A Live Translator and private AI note taker for iPhone and Android.
+</p>
 
-A completely free, modern, cross-platform, 100% private AI voice transcription & note-taking application with powerful Whisper AI Voice to Text capabilities built with Compose Multiplatform.
+<p align="center">
+  <a href="https://notelyvoice.ai">Website</a> ·
+  <a href="https://apps.apple.com/us/app/notely-voice-ai-voice-to-text/id6745835691">App Store</a> ·
+  <a href="https://play.google.com/store/apps/details?id=com.module.notelycompose.android">Google Play</a> ·
+  <a href="https://f-droid.org/en/packages/com.module.notelycompose.android">F-Droid</a> ·
+  <a href="docs/LIVE_TRANSLATOR.md">Live Translator</a> ·
+  <a href="https://github.com/Notely-Voice/NotelyVoice/issues/153">Roadmap</a> ·
+  <a href="docs/FEATURES.md">Note taker features</a> ·
+  <a href="LICENSE.md">GPL-3.0</a>
+</p>
 
-Perfect for students capturing lectures, professionals documenting meetings, doctors recording patient notes, researchers transcribing interviews, and anyone needing accessible hands-free note-taking across all their devices.
+---
 
+## Live Translator
 
+Talk in your own language. Everyone listening reads along in theirs, live, on their own phone or laptop.
 
-> **Two versions of NotelyVoice**
-> This repository is the **open source** version, distributed freely on F-Droid under GPL-3.0 and actively maintained.
-> A separate, fully rebuilt version with a new codebase, redesigned UI, and a subscription model is available on Google Play.
-> Revenue from the Play Store version funds ongoing development of **both** versions.
+Notely Voice started as a private voice note taker. Its direction now is **live translation for people who speak across languages**: talks and classes, tours, church services, team meetings, family, clients, interviews and travel.
 
-| | F-Droid (this repo) | Google Play |
+**Guests join with a code at [app.notelyvoice.ai](https://app.notelyvoice.ai). No app and no account needed.**
+
+| | Conference | Conversation | Face to face |
+|---|---|---|---|
+| **What it is** | Speak to an audience. Everyone reads along in their own language | Talk with others in different languages. Guests speak back | One phone, two people, no internet |
+| **Best for** | Talks and classes, tours, church services, team meetings | Family, clients, interviews | Travel, appointments, no signal |
+| **Needs internet** | Yes | Yes | **No** |
+| **Joining** | QR code or join code at app.notelyvoice.ai | Join code and a name at app.notelyvoice.ai | Nothing to join |
+
+- **100+ languages** to read, including Yoruba, Igbo, Swahili and Cantonese.
+- **Live as you speak:** translation appears while the sentence is still being spoken, so readers are never far behind.
+- **Guests need nothing:** no app, no account, no download.
+- **Face to face works fully offline.** Nothing leaves the phone.
+- **Keep what was said.** Sessions are saved in your notes so you can reread or share them later.
+
+<p align="center">
+  <img src="docs/images/live-translator-sessions.png" alt="Live Translator sessions: Conference, Conversation and Face to face" width="240">
+  <img src="docs/images/live-translator-how-it-works.png" alt="Choose your spoken language and how Live Session works" width="240">
+  <img src="docs/images/live-translator-live-transcript.png" alt="Live transcription in progress with QR invite" width="240">
+</p>
+
+**[Read the full Live Translator guide →](docs/LIVE_TRANSLATOR.md)**
+
+## Also a full voice note taker
+
+Record or import audio, transcribe it privately on your device, summarise it, organise it and export it.
+
+<p align="center">
+  <img src="docs/images/notes-home.png" alt="Notes home screen" width="240">
+  <img src="docs/images/notes-switch-mode.png" alt="Switch between Interpreter and Notes modes" width="240">
+  <img src="docs/images/ai-assistants.png" alt="Connect ChatGPT and Claude to search your notes" width="240">
+</p>
+
+**[See all note taker features →](docs/FEATURES.md)**
+
+### Voice Keyboard on Android
+
+Type by voice in WhatsApp, Gmail, Telegram, Notes and other Android apps using the built-in Notely Voice keyboard. Switch between one-tap voice dictation, standard typing and language selection right from the keyboard bar.
+
+<p align="center">
+  <img src="docs/images/voice-keyboard-speak.png" alt="Notely Voice keyboard on Android in voice dictation mode" width="240">
+  <img src="docs/images/voice-keyboard-typing.png" alt="Notely Voice keyboard on Android in typing mode" width="240">
+  <img src="docs/images/voice-keyboard-languages.png" alt="Notely Voice keyboard on Android language picker" width="240">
+</p>
+
+## Get the app
+
+- **iPhone:** [App Store](https://apps.apple.com/us/app/notely-voice-ai-voice-to-text/id6745835691)
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.module.notelycompose.android)
+- **Android (open source):** [F-Droid](https://f-droid.org/en/packages/com.module.notelycompose.android)
+- **Guests:** [app.notelyvoice.ai](https://app.notelyvoice.ai) in any browser
+
+Conference and Conversation are part of the Cloud AI plan. Face to face is unlimited on every paid plan. See [notelyvoice.ai/pricing](https://notelyvoice.ai/pricing) for current plans.
+
+### Two versions of Notely Voice
+
+> This repository is the **open source** version, distributed freely on [F-Droid](https://f-droid.org/en/packages/com.module.notelycompose.android) under GPL-3.0 and actively maintained. A separate, rebuilt version with a redesigned UI, Live Translator, and a subscription model is available on the App Store and Google Play. Revenue from the store version funds ongoing development of **both** versions.
+
+| | F-Droid (this repo) | App Store & Google Play |
 |---|---|---|
-| Price | Free | Subscription |
-| Source | Open source (GPL-3.0) | Proprietary |
-| Codebase | This repository | Rebuilt from scratch |
-| UI | Original | Fully redesigned |
-| Updates | Active | Active |
+| **Price** | Free | Subscription |
+| **Source** | Open source (GPL-3.0) | Proprietary |
+| **Codebase** | This repository | Rebuilt from scratch |
+| **UI** | Original | Fully redesigned |
+| **Live Translator** | No | Yes |
+| **Updates** | Active | Active |
 
-## Download the app
-<div style="display:flex;" >
-<a href="https://f-droid.org/en/packages/com.module.notelycompose.android">
-    <img alt="Get it on F-Droid" height="64" src="https://raw.githubusercontent.com/anwilli5/coin-collection-android-US/main/images/fdroid-repo-badge.png" />
-</a>
-<a href="https://play.google.com/store/apps/details?id=com.module.notelycompose.android">
-    <img alt="Get it on Google Play" height="64" src="https://raw.githubusercontent.com/anwilli5/coin-collection-android-US/main/images/google-play-badge.png" />
-</a>
-<a href="https://apps.apple.com/us/app/notely-voice-speech-to-text/id6745835691">
-    <img alt="Available at Appstore" height="64" src="https://dbsqho33cgp4y.cloudfront.net/github/app-store-badge.png" />
-</a>
-</div>
+**Open-source F-Droid version (this repository):**
 
-## Screenshots
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Open-source F-Droid notes list" width="240">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Open-source F-Droid note with playback and formatting" width="240">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Open-source F-Droid transcription" width="240">
+</p>
 
-<img src="https://github.com/tosinonikute/NotelyVoice/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="screenshot2" width="250"> <img src="https://github.com/tosinonikute/NotelyVoice/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="screenshot2" width="250"> <img src="https://github.com/tosinonikute/NotelyVoice/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="screenshot3" width="250">
+## Build from source
 
-<img src="https://github.com/tosinonikute/NotelyVoice/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" alt="screenshot2" width="250"> <img src="https://github.com/tosinonikute/NotelyVoice/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="screenshot2" width="250"> <img src="https://github.com/tosinonikute/NotelyVoice/blob/main/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" alt="screenshot3" width="250">
+```bash
+git clone https://github.com/Notely-Voice/NotelyVoice.git
+cd NotelyVoice
+```
 
-## Features
-
-### Note-Taking
-✏️ **Rich Text Editing** - Format your notes with:
-- Headers and sub-headers
-- Title styling
-- Bold, italic, and underline text
-- Text alignment (left, right, center)
-
-🔍 **Simple Search** - Find your notes instantly with text search  
-📊 **Smart Filtering** - Filter notes by type (Starred, Voice Notes, Recent)  
-📂 **Organization** - Categorize notes with folders and tags
-
-### Speech Recognition
-🎙️ **Advanced Speech-to-Text** - Convert speech to text with high accuracy  
-🌐 **Offline Capability** - Speech recognition works without an internet connection  
-🔄 **Seamless Integration** - Dictate directly into notes or transcribe audio recordings  
-🎧 **Audio Recording** - Record voice notes and play them back within the app  
-🎧 **Unlimited Transcriptions** - Transcribe unlimited voice notes to multiple languages
-
-### General
-🌓 **Theming** - Switch between dark and light themes based on your preference  
-💻 **Cross-Platform** - Seamless experience across Android & iOS  
-📱 **Share Audio Functionality** - Share audios recorded on the App to Messages, WhatsApp, Files, Google Drive etc  
-📱 **Share Texts** - Share texts on the App to Messages, WhatsApp, Files, Google Drive etc
-
-## Audio Processing Improvements
-
-### Memory-Efficient Audio Processing
-
-The app now includes memory-optimized audio processing to handle large files without Out of Memory (OOM) errors:
-
-1. **Streaming WAV Decoder**: Processes audio files in chunks instead of loading entire files into memory
-2. **Overlapping Chunk Transcription**: Splits long audio files into manageable chunks with overlap for seamless transcription
-3. **Configurable Chunk Sizes**: Adjustable chunk sizes based on device memory and performance requirements
-
-### Chunking Configuration
-
-The transcription process uses configurable parameters:
-
-- **Default Chunk Size**: 30 seconds per chunk
-- **Overlap Size**: 3 seconds overlap between chunks
-- **Maximum Chunk Size**: 60 seconds (configurable)
-- **Memory Buffer**: 1MB processing chunks
-
-### Benefits
-
-- **No More OOM Errors**: Large audio files (hours long) can be processed without memory issues
-- **Better Performance**: Smaller chunks process faster and use less memory
-- **Seamless Transcription**: Overlapping chunks ensure no text is lost at chunk boundaries
-- **Progressive Processing**: Real-time progress updates as chunks are processed
-
-## Speech Recognition Technology
-
-- **OpenAI Whisper** - State-of-the-art open-source automatic speech recognition
-  - Robust multilingual speech recognition with support for over 50 languages
-  - Trained on 680,000 hours of multilingual and multitask supervised data
-  - Excellent performance across diverse audio conditions and accents
-  - Can run locally without internet dependency once model is downloaded
-
-- **Cross-Platform Compatibility** - Designed for versatile deployment
-  - Consistent speech recognition quality across different operating systems
-  - Flexible model sizes from tiny (39 MB) to large (1550 MB) based on accuracy needs
-  - Advanced noise robustness and speaker independence
-  - Perfect for applications requiring high-quality transcription in various environments
-
-## Built With 🛠
-
-- **[Kotlin](https://kotlinlang.org/)** - Official programming language for Android development
-- **[Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)** - UI toolkit for building native applications
-- **[Coroutines](https://kotlinlang.org/docs/coroutines-overview.html)** - For asynchronous programming
-- **[Android Architecture](https://developer.android.com/topic/architecture)** - Ensures scalability and testability
-- **[ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel)** - Stores and manages UI-related data
-- **[Koin](https://insert-koin.io/docs/quickstart/android/)** - Dependency injection for Android
-- **[Material 3](https://m3.material.io/)** - Design system for modern UI
-- **[Whisper AI](https://openai.com/index/whisper/)** - Human level robustness speech recognition
-- **Native Compose Navigation** - No third-party navigation libraries
-- **Custom Text Editor** - Built from scratch without external editing libraries
-
-## Architecture
-
-Notely is built with Android Architecture principles, separating the app into distinct layers:
-
-- **UI Layer**: Compose UI components
-- **Presentation Layer**: Platform Independent ViewModels
-- **Domain Layer**: Business logic and use cases
-- **Data Layer**: Repositories and data sources
-
-<img src="assets/layered_architecture_diagram.png" alt="Logo" width="70%">
-
-## Project Structure
-`shared/`: Contains shared business logic and UI code.
-
-`androidApp/`: Contains Android-specific code.
-
-`iosApp/`: Contains iOS-specific code.
+- **Android:** open the project in Android Studio and run the `androidApp` configuration.
+- **iOS:** open `iosApp/iosApp.xcworkspace` in Xcode and run the **Notely Voice** scheme.
+- This repository builds the open source note taker. Live Translator (Conference, Conversation and Face to face) is part of the App Store and Google Play version and is not in this codebase.
 
 ## Contributing
-Contributions are welcome! Please follow these steps:
 
-- Fork the repository.
-- Create a new branch for your feature or bug fix.
-- Submit a pull request with a clear description of your changes.
+Issues and pull requests are welcome. Before opening a pull request:
 
-## Getting Started
+1. Make sure the app builds and the tests pass.
+2. Keep each pull request to one logical change.
+3. Ask in [Discussions](https://github.com/Notely-Voice/NotelyVoice/discussions) before starting something large.
 
-### Prerequisites
+Translations of the app's text are especially welcome. The app is available in 30 languages.
 
-- Android Studio Ladybug or newer
-- XCode 16.1
-- JDK 11 or higher
-- Kotlin 2.0.21 or higher
+## Privacy
 
-### Installation
+- **On-device features** (note taking, on-device transcription, Face to face) keep your audio and text on your phone.
+- **Conference and Conversation** need an internet connection. The speaker's audio is processed online so words can appear in real time.
+- The microphone opens only while you are recording or holding the talk button.
 
-1. Clone the repository
-   ```sh
-   git clone https://github.com/tosinonikute/NotelyVoice.git
-   ```
+Full details are in the [Live Translator guide](docs/LIVE_TRANSLATOR.md#privacy-and-data).
 
-2. Open the project in Android Studio
-3. Sync the project with Gradle files
-4. Run the app on an emulator or physical device
+## Licence
 
-### License
-
-```
-Copyright (C) 2025 NotelyVoice
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License version 3 only 
-as published by the Free Software Foundation.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
-```
+Notely Voice (this repository) is licensed under the **GNU General Public License v3.0**. See [LICENSE.md](LICENSE.md).
