@@ -16,8 +16,6 @@
   <a href="LICENSE.md">GPL-3.0</a>
 </p>
 
-<!-- TODO: hero image or short GIF: a host speaking, a listener reading the translation -->
-
 ---
 
 ## Live Translator
@@ -41,13 +39,35 @@ Notely Voice started as a private voice note taker. Its direction now is **live 
 - **Face to face works fully offline.** Nothing leaves the phone.
 - **Keep what was said.** Sessions are saved in your notes so you can reread or share them later.
 
+<p align="center">
+  <img src="docs/images/live-translator-sessions.png" alt="Live Translator sessions: Conference, Conversation and Face to face" width="240">
+  <img src="docs/images/live-translator-how-it-works.png" alt="Choose your spoken language and how Live Session works" width="240">
+  <img src="docs/images/live-translator-live-transcript.png" alt="Live transcription in progress with QR invite" width="240">
+</p>
+
 **[Read the full Live Translator guide →](docs/LIVE_TRANSLATOR.md)**
 
 ## Also a full voice note taker
 
 Record or import audio, transcribe it privately on your device, summarise it, organise it and export it.
 
+<p align="center">
+  <img src="docs/images/notes-home.png" alt="Notes home screen" width="240">
+  <img src="docs/images/notes-switch-mode.png" alt="Switch between Interpreter and Notes modes" width="240">
+  <img src="docs/images/ai-assistants.png" alt="Connect ChatGPT and Claude to search your notes" width="240">
+</p>
+
 **[See all note taker features →](docs/FEATURES.md)**
+
+### Voice Keyboard on Android
+
+Type by voice in WhatsApp, Gmail, Telegram, Notes and other Android apps using the built-in Notely Voice keyboard. Switch between one-tap voice dictation, standard typing and language selection right from the keyboard bar.
+
+<p align="center">
+  <img src="docs/images/voice-keyboard-speak.png" alt="Notely Voice keyboard on Android in voice dictation mode" width="240">
+  <img src="docs/images/voice-keyboard-typing.png" alt="Notely Voice keyboard on Android in typing mode" width="240">
+  <img src="docs/images/voice-keyboard-languages.png" alt="Notely Voice keyboard on Android language picker" width="240">
+</p>
 
 ## Get the app
 
@@ -70,6 +90,14 @@ Conference and Conversation are part of the Cloud AI plan. Face to face is unlim
 | **UI** | Original | Fully redesigned |
 | **Live Translator** | No | Yes |
 | **Updates** | Active | Active |
+
+**Open-source F-Droid version (this repository):**
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Open-source F-Droid notes list" width="240">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Open-source F-Droid note with playback and formatting" width="240">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Open-source F-Droid transcription" width="240">
+</p>
 
 ## Build from source
 

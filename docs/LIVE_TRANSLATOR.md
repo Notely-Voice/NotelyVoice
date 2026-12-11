@@ -8,8 +8,6 @@ The Live Translator is where Notely Voice is heading. It is for talks and classe
 
 The Live Translator is part of the Notely Voice app on the App Store and Google Play. It is not in the open source code in this repository.
 
-<!-- TODO: hero image: a host speaking, a listener reading the translation -->
-
 - [Three ways to use it](#three-ways-to-use-it)
 - [Conference](#conference-one-speaks-many-read)
 - [Conversation](#conversation-everyone-talks-everyone-reads)
@@ -32,9 +30,13 @@ All three show translations as text on screen. Pick the one that fits the moment
 | **Internet** | Required | Required | **Not needed** |
 | **Joining** | QR code or join code at app.notelyvoice.ai | Join code and a name at app.notelyvoice.ai | Nothing to join |
 
-## Conference: one speaks, many read
+<p align="center">
+  <img src="images/live-translator-sessions.png" alt="Live Translator sessions: Conference, Conversation and Face to face" width="240">
+  <img src="images/live-translator-how-it-works.png" alt="Choose your spoken language and how Live Session works" width="240">
+  <img src="images/live-translator-live-transcript.png" alt="Live transcription in progress with QR invite" width="240">
+</p>
 
-<!-- TODO: screenshots: invite screen with QR, listener screen -->
+## Conference: one speaks, many read
 
 1. **Go live.** Choose the language you will speak and tap **Go live**.
 2. **Guests join.** They scan your QR code or type your join code at [app.notelyvoice.ai](https://app.notelyvoice.ai). The code is short and easy to read aloud. No app, no account.
