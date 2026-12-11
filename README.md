@@ -9,6 +9,7 @@
   <a href="https://notelyvoice.ai">Website</a> ·
   <a href="https://apps.apple.com/us/app/notely-voice-ai-voice-to-text/id6745835691">App Store</a> ·
   <a href="https://play.google.com/store/apps/details?id=com.module.notelycompose.android">Google Play</a> ·
+  <a href="https://f-droid.org/en/packages/com.module.notelycompose.android">F-Droid</a> ·
   <a href="docs/LIVE_TRANSLATOR.md">Live Translator</a> ·
   <a href="https://github.com/Notely-Voice/NotelyVoice/issues/153">Roadmap</a> ·
   <a href="docs/FEATURES.md">Note taker features</a> ·
@@ -52,9 +53,22 @@ Record or import audio, transcribe it privately on your device, summarise it, or
 
 - **iPhone:** [App Store](https://apps.apple.com/us/app/notely-voice-ai-voice-to-text/id6745835691)
 - **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.module.notelycompose.android)
+- **Android (open source):** [F-Droid](https://f-droid.org/en/packages/com.module.notelycompose.android)
 - **Guests:** [app.notelyvoice.ai](https://app.notelyvoice.ai) in any browser
 
 Conference and Conversation are part of the Cloud AI plan. Face to face is unlimited on every paid plan. See [notelyvoice.ai/pricing](https://notelyvoice.ai/pricing) for current plans.
+
+### Two versions of Notely Voice
+
+> This repository is the **open source** version, distributed freely on [F-Droid](https://f-droid.org/en/packages/com.module.notelycompose.android) under GPL-3.0 and actively maintained. A separate, rebuilt version with a redesigned UI, Live Translator, and a subscription model is available on the App Store and Google Play. Revenue from the store version funds ongoing development of **both** versions.
+
+| | F-Droid (this repo) | App Store & Google Play |
+|---|---|---|
+| **Price** | Free | Subscription |
+| **Source** | Open source (GPL-3.0) | Proprietary |
+| **Codebase** | This repository | Rebuilt from scratch |
+| **UI** | Original | Fully redesigned |
+| **Updates** | Active | Active |
 
 ## Built with
 
@@ -73,7 +87,7 @@ cd NotelyVoice
 
 - **Android:** open the project in Android Studio and run the `androidApp` configuration. Use Android Studio's bundled JDK for Gradle.
 - **iOS:** open `iosApp/iosApp.xcworkspace` in Xcode and run the **Notely Voice** scheme.
-- Features that use Notely Voice's hosted services (cloud transcription, Conference and Conversation, sync) need your own service credentials in `local.properties`. The on-device features, including Face to face, do not.
+- This repository builds the open source note taker. On-device transcription and note taking run on the phone. Live Translator (Conference, Conversation, and Face to face) is not in this codebase.
 
 See [AGENTS.md](AGENTS.md) for the project's coding standards.
 
