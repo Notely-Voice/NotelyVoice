@@ -39,7 +39,7 @@ Notely Voice started as a private voice note taker. Its direction now is **live 
 | **Needs internet** | Yes | Yes | **No** |
 | **Joining** | QR code or join code at app.notelyvoice.ai | Join code and a name at app.notelyvoice.ai | Nothing to join |
 
-- **100+ languages** to read, including Yoruba, Igbo, Swahili and Cantonese.
+- **100+ languages** to read, including Russian, French, Swahili, Yoruba and Cantonese.
 - **Live as you speak:** translation appears while the sentence is still being spoken, so readers are never far behind.
 - **Guests need nothing:** no app, no account, no download.
 - **Face to face works fully offline.** Nothing leaves the phone.
