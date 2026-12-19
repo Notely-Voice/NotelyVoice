@@ -16,6 +16,12 @@
   <a href="LICENSE.md">GPL-3.0</a>
 </p>
 
+<p align="center">
+  <a href="http://kotlinlang.org"><img src="https://img.shields.io/badge/kotlin-2.1.21-blue.svg?logo=kotlin" alt="Kotlin"></a>
+  <a href="https://www.jetbrains.com/lp/compose-multiplatform"><img src="https://img.shields.io/badge/compose-1.8.0-blue.svg?logo=jetpackcompose" alt="Compose"></a>
+  <a href="https://android-arsenal.com/api?level=21"><img src="https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat" alt="API"></a>
+</p>
+
 ---
 
 ## Live Translator
