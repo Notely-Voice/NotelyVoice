@@ -124,6 +124,7 @@ actual class Transcriber(
             val start = System.currentTimeMillis()
             val chunkResults = mutableListOf<ChunkTranscriptionResult>()
             var completedChunks = 0
+            var lastEmittedSegmentEndMs = Long.MIN_VALUE
             
             streamingChunks.forEachIndexed { chunkIndex, streamingChunk ->
                 if (!isTranscribing) {
@@ -149,9 +150,24 @@ actual class Transcriber(
                     val result = whisperContext?.transcribeData(chunkData, language, callback = object : WhisperCallback {
                         override fun onNewSegment(startMs: Long, endMs: Long, text: String) {
                             // Adjust timing to account for chunk position in original audio
-                            val chunkStartTimeMs = (streamingChunk.startOffset - 44) / (streamingChunk.header.sampleRate * streamingChunk.header.channels * (streamingChunk.header.bitsPerSample / 8.0) / 1000.0)
-                            val adjustedStartMs = startMs + chunkStartTimeMs.toLong()
-                            val adjustedEndMs = endMs + chunkStartTimeMs.toLong()
+                            // Whisper reports timestamps in 10 ms units. Keep
+                            // the callback's existing unit while adding the
+                            // chunk offset, which is calculated in milliseconds.
+                            val chunkStartTimeMs = (streamingChunk.startOffset - 44) /
+                                (streamingChunk.header.sampleRate * streamingChunk.header.channels *
+                                    (streamingChunk.header.bitsPerSample / 8.0) / 1000.0)
+                            val chunkStartTime10Ms = (chunkStartTimeMs / 10.0).toLong()
+                            val adjustedStartMs = startMs + chunkStartTime10Ms
+                            val adjustedEndMs = endMs + chunkStartTime10Ms
+
+                            // Adjacent chunks overlap to preserve words at their
+                            // boundary. Whisper can therefore report the same
+                            // segment twice. Keep the first occurrence so the
+                            // editor does not accumulate duplicate text.
+                            if (adjustedEndMs <= lastEmittedSegmentEndMs) {
+                                return
+                            }
+                            lastEmittedSegmentEndMs = adjustedEndMs
                             
                             chunkSegments.add(com.module.notelycompose.utils.TranscriptionSegment(
                                 adjustedStartMs, adjustedEndMs, text

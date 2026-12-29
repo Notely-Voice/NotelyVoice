@@ -5,7 +5,6 @@ import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import kotlin.math.min
 
 /**
  * Streaming audio chunker that reads chunks directly from WAV files
@@ -83,9 +82,33 @@ class StreamingAudioChunker {
             var currentOffset = 44L // Skip WAV header
             var chunkIndex = 0
             
-            while (currentOffset < 44 + header.dataSize) {
-                val remainingBytes = (44 + header.dataSize) - currentOffset
-                val currentChunkSize = minOf(chunkSizeBytes.toLong(), remainingBytes)
+            val audioEndOffset = 44L + header.dataSize
+            val frameSizeBytes = header.channels * (header.bitsPerSample / 8)
+            require(frameSizeBytes > 0) { "Invalid WAV frame size" }
+            require(chunkSizeBytes > overlapSizeBytes) { "Chunk size must be larger than overlap" }
+            require(chunkSizeBytes % frameSizeBytes == 0) { "Chunk size must align to PCM frames" }
+            require(overlapSizeBytes % frameSizeBytes == 0) { "Overlap size must align to PCM frames" }
+
+            while (currentOffset < audioEndOffset) {
+                val nominalChunkEnd = minOf(currentOffset + chunkSizeBytes, audioEndOffset)
+
+                // Do not leave an unprocessed tail smaller than the minimum chunk.
+                // The old implementation broke here before adding that tail to a
+                // chunk, which truncated recordings near a chunk boundary.
+                val tailAfterChunk = audioEndOffset - nominalChunkEnd
+                val chunkEnd = if (tailAfterChunk > 0 && tailAfterChunk < MIN_CHUNK_SIZE_BYTES) {
+                    audioEndOffset
+                } else {
+                    nominalChunkEnd
+                }
+
+                // Keep every chunk on a complete PCM frame boundary. This also
+                // keeps overlap offsets valid for stereo WAV files.
+                val alignedChunkEnd = if (chunkEnd == audioEndOffset) {
+                    chunkEnd
+                } else {
+                    chunkEnd - ((chunkEnd - currentOffset) % frameSizeBytes)
+                }
                 
                 // Calculate overlap for next chunk
                 val overlapStart = if (chunkIndex > 0) {
@@ -94,25 +117,22 @@ class StreamingAudioChunker {
                     currentOffset
                 }
                 
-                val overlapEnd = currentOffset + currentChunkSize
-                
                 chunks.add(StreamingAudioChunk(
                     chunkIndex = chunkIndex,
                     filePath = filePath,
                     startOffset = overlapStart,
-                    endOffset = overlapEnd,
+                    endOffset = alignedChunkEnd,
                     header = header,
                     isFirstChunk = chunkIndex == 0,
-                    isLastChunk = currentOffset + currentChunkSize >= 44 + header.dataSize
+                    isLastChunk = alignedChunkEnd >= audioEndOffset
                 ))
                 
-                chunkIndex++
-                currentOffset += (chunkSizeBytes - overlapSizeBytes)
-                
-                // Ensure we don't create tiny chunks at the end
-                if (remainingBytes - (chunkSizeBytes - overlapSizeBytes) < MIN_CHUNK_SIZE_BYTES) {
+                if (alignedChunkEnd >= audioEndOffset) {
                     break
                 }
+
+                chunkIndex++
+                currentOffset += (chunkSizeBytes - overlapSizeBytes)
             }
             
             debugPrintln { "Created ${chunks.size} streaming chunks" }
@@ -145,7 +165,8 @@ class StreamingAudioChunker {
             
             // Get or create reusable byte array
             val buffer = getReusableByteArray(chunkSize)
-            val bytesRead = file.read(buffer, 0, chunkSize)
+            file.readFully(buffer, 0, chunkSize)
+            val bytesRead = chunkSize
             
             if (bytesRead <= 0) {
                 return FloatArray(0)
@@ -183,7 +204,10 @@ class StreamingAudioChunker {
      */
     private fun getReusableFloatArray(requiredSize: Int): FloatArray {
         val current = reusableFloatArray
-        return if (current != null && current.size >= requiredSize) {
+        // The returned array length is passed to JNI as the number of samples.
+        // Reusing a larger array would append stale or zero-filled samples to
+        // a shorter final chunk and extend its effective duration.
+        return if (current != null && current.size == requiredSize) {
             current
         } else {
             val newArray = FloatArray(requiredSize)
